@@ -9,6 +9,16 @@
 {% liquid
   assign block_settings = block.settings
   assign animation_speed = 200
+  
+  # Dynamic menu switching based on current page
+  assign current_menu = block_settings.menu
+  
+  # Check if we're on a collections page and a collections menu is set
+  if request.path contains '/collections'
+    if block_settings.collections_menu != blank
+      assign current_menu = block_settings.collections_menu
+    endif
+  endif
 %}
 
 {% case variant %}
@@ -20,7 +30,7 @@
     >
       {% render 'header-drawer',
         class: 'header__drawer--mobile',
-        linklist: block_settings.menu,
+        linklist: current_menu,
         data_header_drawer_type: 'mobile-drawer'
       %}
     </div>
@@ -36,7 +46,7 @@
             class="menu-list__list list-unstyled"
             role="list"
           >
-            {% for link in block_settings.menu.links %}
+            {% for link in current_menu.links %}
               <li>
                 <a
                   href="{{ link.url }}"
@@ -81,7 +91,7 @@
     %}
 
     {% capture children %}
-      {% for link in block_settings.menu.links %}
+      {% for link in current_menu.links %}
         <li
           role="presentation"
           class="menu-list__list-item"
@@ -704,10 +714,21 @@
   "tag": null,
   "settings": [
     {
+      "type": "header",
+      "content": "Dynamic Menu"
+    },
+    {
       "type": "link_list",
       "id": "menu",
-      "label": "t:settings.menu",
+      "label": "Default Menu (Home)",
+      "info": "Menu shown on home page and other pages",
       "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "collections_menu",
+      "label": "Collections Menu",
+      "info": "Menu shown on collection pages. Leave empty to use default menu."
     },
     {
       "type": "color_scheme",

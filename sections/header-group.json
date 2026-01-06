@@ -31,6 +31,7 @@
       "block_order": [
         "announcement_BxgCk9"
       ],
+      "disabled": true,
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
@@ -39,6 +40,51 @@
         "divider_width": 1,
         "padding-block-start": 15,
         "padding-block-end": 15
+      }
+    },
+    "header_tabs_He98dD": {
+      "type": "header-tabs",
+      "blocks": {
+        "tab_BgLgPE": {
+          "type": "tab",
+          "settings": {
+            "link": "/",
+            "title": "KRISTIN ESS HAIR",
+            "background_color": "#e2e2e2",
+            "text_color": "#432936",
+            "active_background_color": "#ffffff",
+            "active_text_color": "#432936",
+            "hover_enabled": true,
+            "hover_color": "#ffffff",
+            "hover_text_color": "#432936"
+          }
+        },
+        "tab_AgzhJV": {
+          "type": "tab",
+          "settings": {
+            "link": "shopify://collections",
+            "title": "KRISTIN ESS +",
+            "background_color": "#e2e2e2",
+            "text_color": "#432936",
+            "active_background_color": "#432936",
+            "active_text_color": "#ffffff",
+            "hover_enabled": true,
+            "hover_color": "#432936",
+            "hover_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "tab_BgLgPE",
+        "tab_AgzhJV"
+      ],
+      "name": "Header Tabs",
+      "settings": {
+        "background_color": "#e2e2e2",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
       }
     },
     "header_section": {
@@ -60,7 +106,7 @@
           "type": "_header-menu",
           "static": true,
           "settings": {
-            "menu": "main-menu",
+            "menu": "shop",
             "color_scheme": "",
             "type_font_primary_size": "0.875rem",
             "menu_font_style": "inverse",
@@ -113,6 +159,7 @@
   },
   "order": [
     "header_announcements_9jGBFp",
+    "header_tabs_He98dD",
     "header_section"
   ]
 }

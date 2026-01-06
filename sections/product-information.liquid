@@ -168,13 +168,24 @@
   </sticky-add-to-cart>
 {% endif %}
 
+{% liquid
+  # Get the product background color from metafield (metaobject reference)
+  assign bg_color_metaobject = product.metafields.custom.product_background_color.value
+  assign product_bg_color = nil
+  if bg_color_metaobject != blank
+    # Access the color field from the metaobject
+    assign product_bg_color = bg_color_metaobject.color.value
+  endif
+%}
+
 {% render 'product-information-content',
   product_media_size: closest.product.media.size,
   section_id: section.id,
   settings: section.settings,
   media_gallery: media_gallery,
   product_details: product_details,
-  additional_blocks: additional_blocks
+  additional_blocks: additional_blocks,
+  product_bg_color: product_bg_color
 %}
 
 {% stylesheet %}

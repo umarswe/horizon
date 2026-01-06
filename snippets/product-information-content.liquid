@@ -10,6 +10,7 @@
   @param {string} media_gallery - Captured HTML for the product media gallery block
   @param {string} product_details - Captured HTML for the product details block
   @param {string} additional_blocks - Captured HTML for additional section blocks
+  @param {string} product_bg_color - Optional background color from product metafield
 
   @example
   {% capture media_gallery %}
@@ -30,7 +31,8 @@
     settings: section.settings,
     media_gallery: media_gallery,
     product_details: product_details,
-    additional_blocks: additional_blocks
+    additional_blocks: additional_blocks,
+    product_bg_color: product_bg_color
   %}
 {% enddoc %}
 
@@ -76,9 +78,13 @@
   endcase
 %}
 
-<div class="section-background color-{{ settings.color_scheme }}"></div>
+{% if product_bg_color != blank %}
+  <div class="section-background" style="background-color: {{ product_bg_color }};"></div>
+{% else %}
+  <div class="section-background color-{{ settings.color_scheme }}"></div>
+{% endif %}
 <div
-  class="product-information section section--{{ content_width }} spacing-style color-{{ settings.color_scheme }} relative"
+  class="product-information section section--{{ content_width }} spacing-style {% unless product_bg_color != blank %}color-{{ settings.color_scheme }}{% endunless %} relative"
   style="{% render 'spacing-style', settings: settings %} --gap: {{ settings.gap }}px;"
   data-testid="product-information"
 >
